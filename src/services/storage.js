@@ -35,7 +35,10 @@ export function compressImage(file, maxDim = 1200, quality = 0.8) {
         quality
       );
     };
-    img.onerror = reject;
+    img.onerror = (err) => {
+      URL.revokeObjectURL(url); // si no, la foto fallida queda en memoria
+      reject(err);
+    };
     img.src = url;
   });
 }
